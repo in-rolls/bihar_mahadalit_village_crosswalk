@@ -1,0 +1,158 @@
+{
+  "profile": "tabular-data-package",
+  "name": "bihar-mahadalit-village-crosswalk",
+  "title": "Bihar Mahadalit census village crosswalk to the 2011 Census of India",
+  "version": "1.0.0",
+  "description": "Exact links between four source place names and a 2011 Census village identifier, with district-level coverage of household-file rows.",
+  "keywords": [
+    "Bihar",
+    "India",
+    "village",
+    "geographic crosswalk",
+    "2011 Census",
+    "Mahadalit census"
+  ],
+  "sources": [
+    {
+      "title": "Archived Bihar Mahadalit district files and village concordance (restricted source)",
+      "path": "https://github.com/appeler/caste/tree/042db84142de786501103ebdcfa29903d2746b0c"
+    },
+    {
+      "title": "Office of the Registrar General & Census Commissioner, India. Census 2011 Location Code Directory, PC11_TV_DIR",
+      "path": "https://censusindia.gov.in/nada/index.php/catalog/42648"
+    }
+  ],
+  "resources": [
+    {
+      "profile": "tabular-data-resource",
+      "name": "village_crosswalk",
+      "title": "Village links",
+      "path": "data/village_crosswalk.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 434155,
+      "hash": "sha256:f6b8af055d5533e2d48890a3f8ab5810eab4affb9d7a226085585794212fca35",
+      "rows": 10372,
+      "schema": {
+        "fields": [
+          {
+            "name": "district",
+            "type": "string",
+            "description": "District name as recorded in the Mahadalit household files, lowercased and trimmed.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "block",
+            "type": "string",
+            "description": "Source block name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "panchayat_nagar",
+            "type": "string",
+            "description": "Source panchayat or urban-body name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "vill_ward",
+            "type": "string",
+            "description": "Source village or ward name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "census_village_code_2011",
+            "type": "string",
+            "description": "Six-digit 2011 Census of India village identifier. Read as text.",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{6}$",
+              "unique": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "district",
+          "block",
+          "panchayat_nagar",
+          "vill_ward"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "district_coverage",
+      "title": "Exact-match coverage in the source household files",
+      "path": "data/district_coverage.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1174,
+      "hash": "sha256:f9295f6ba8a5bf859ceb6bfb8ea9f5ce8c56c1ed11a2064c582d6094ae196c2f",
+      "rows": 38,
+      "schema": {
+        "fields": [
+          {
+            "name": "district",
+            "type": "string",
+            "description": "District name as recorded in the Mahadalit household files, lowercased and trimmed.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source_keys",
+            "type": "integer",
+            "description": "Distinct source combinations of district, block, panchayat or urban body, and village or ward.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "matched_keys",
+            "type": "integer",
+            "description": "Source combinations included in the crosswalk.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "household_rows",
+            "type": "integer",
+            "description": "Household-file rows before matching. Repeat records, if any, count separately.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "matched_household_rows",
+            "type": "integer",
+            "description": "Household-file rows with a released link.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": "district",
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}
