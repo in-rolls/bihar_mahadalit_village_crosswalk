@@ -52,3 +52,7 @@ Run `python3 scripts/verify.py` from a checkout to check file integrity, headers
 With access to the archived source repository, run `python3 scripts/build_crosswalk.py /path/to/caste --output /path/to/empty-directory`. The script uses Git and pandas, reads only geographic fields, and recreates both CSVs. The release was built with pandas 2.3.3 and the directory was read with openpyxl 3.1.5.
 
 When citing the data, include the title *Bihar Mahadalit census village crosswalk to the 2011 Census of India*, the version in `datapackage.json`, and the repository revision. Cite the Census directory when using its identifiers.
+
+## Access and reuse
+
+The geographic extract is publicly downloadable. Redistribution and adaptation terms have not yet been specified. For reuse permissions, contact the maintainers through the repository.
